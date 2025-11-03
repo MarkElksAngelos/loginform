@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Welcome</title>
+    <style>
+      body {
+        font-family: "Open Sans", sans-serif;
+        background-color: #222;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+      }
+      h1 {
+        font-size: 2rem;
+        color: aliceblue;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+    </style>
+  </head>
+  <body>
+    <h1></h1>
+    <script>
+      const h1 = document.querySelector("h1");
+      const username = localStorage.getItem("currentUser");
+      if (username) {
+        h1.textContent = `Welcome, ${username}!`;
+      } else {
+        h1.textContent = "Unauthorized access!";
+        setTimeout(() => (window.location.href = "login.html"), 2000);
+      }
+    </script>
+  </body>
+</html>
